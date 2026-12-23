@@ -1,0 +1,11 @@
+/* CSS riêng của thanh công cụ nhiều hàng và các dấu hiệu trong vùng soạn thảo. Import trực tiếp từ RichEditor.tsx. */
+.rte .rte-toolbar { flex-direction: column; align-items: stretch; flex-wrap: nowrap; gap: .35rem; }
+.rte .rte-row { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem; }
+.rte .rte-select { max-width: 160px; }
+.rte .rte-btn svg { flex: none; }
+.rte .rte-btn .rte-glyph { font-size: .8rem; font-weight: 700; line-height: 1; letter-spacing: -.02em; }
+.rte-area.is-blocks :is(p, div, h2, h3, h4, blockquote, pre, ul, ol, li, table, figure) { outline: 1px dashed color-mix(in srgb, var(--muted) 55%, transparent); outline-offset: 1px; }
+.rte-area .rte-pagebreak { position: relative; min-height: 1.6em; margin: 1rem 0; border-top: 2px dashed var(--muted); }
+.rte-area .rte-pagebreak::after { content: "Ngắt trang"; position: absolute; top: -.75em; left: 50%; transform: translateX(-50%); padding: 0 .5rem; background: var(--adm-raised, #fff); color: var(--muted); font-size: 11px; }
+.rte-area a[id^="neo-"]:not([href])::before { content: "⚑"; color: var(--brand); font-size: .9em; }
+.rte-area iframe { max-width: 100%; }
