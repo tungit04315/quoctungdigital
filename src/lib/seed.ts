@@ -231,102 +231,36 @@ const PRODUCTS: SeedProduct[] = [
 
 const PAGES: Record<string, { title: string; content: string }> = {
   "gioi-thieu": {
-    title: "Giới thiệu GiftPro",
-    content: `GiftPro là cửa hàng bán lẻ điện thoại, máy tính bảng, laptop, đồng hồ thông minh và phụ kiện công nghệ tại TP. Hồ Chí Minh.
-
-Chúng tôi tập trung vào sản phẩm chính hãng, giá bán minh bạch, tư vấn đúng nhu cầu và hỗ trợ sau bán hàng rõ ràng.
-
-## Thông tin liên hệ
-Địa chỉ: TP. Hồ Chí Minh.
-Điện thoại: 0900.000.000.
-Email: admin@example.com.`,
+    title: "Giới thiệu Quốc Tùng Digital",
+    content: "Quốc Tùng Digital cung cấp dịch vụ marketing online.\n\n## Thông tin liên hệ\nĐịa chỉ: Hiệp Thành 13, Phường Tân Thới Hiệp, Thành phố Hồ Chí Minh.\nĐiện thoại, Zalo: 0776.114.101.\nEmail: quoctung.work@gmail.com.\nGiờ làm việc: 24h.",
   },
   "chinh-sach-giao-hang": {
-    title: "Chính sách giao hàng",
-    content: `GiftPro hỗ trợ giao hàng nội thành TP. Hồ Chí Minh và toàn quốc.
-
-## Phương thức giao hàng
-Nhận tại cửa hàng: miễn phí. Giao nhanh nội thành TP.HCM: phí 30.000đ. Giao toàn quốc: phí 40.000đ.
-Đơn hàng từ 5.000.000đ được miễn phí giao hàng.
-
-## Thời gian dự kiến
-Nội thành TP.HCM: trong ngày hoặc ngày kế tiếp sau khi đơn được xác nhận. Toàn quốc: 2–5 ngày làm việc tùy khu vực.
-
-## Kiểm tra hàng
-Quý khách vui lòng kiểm tra tình trạng sản phẩm khi nhận hàng. Nếu có sai lệch, liên hệ ngay 0900.000.000 để được hỗ trợ.`,
+    title: "Quy trình triển khai dịch vụ",
+    content: "## Các bước thực hiện\n1. Tiếp nhận yêu cầu.\n2. Tư vấn và thống nhất phạm vi, chi phí, thời gian.\n3. Triển khai.\n4. Báo cáo và bàn giao theo thỏa thuận.\n\nLiên hệ 0776.114.101 (điện thoại, Zalo) hoặc email quoctung.work@gmail.com.",
   },
   "chinh-sach-thanh-toan": {
     title: "Chính sách thanh toán",
-    content: `## Hình thức thanh toán
-Thanh toán khi nhận hàng (COD), chuyển khoản ngân hàng hoặc thanh toán trực tiếp tại cửa hàng.
-
-## Chuyển khoản
-Sau khi đặt hàng, nhân viên sẽ liên hệ xác nhận đơn và gửi thông tin tài khoản chính thức. Quý khách không chuyển khoản vào bất kỳ tài khoản nào chưa được cửa hàng xác nhận qua số điện thoại 0900.000.000.`,
+    content: "## Thanh toán\nChi phí, hình thức và tiến độ thanh toán được thống nhất trước khi triển khai.\n\n## Lưu ý\nVui lòng xác nhận thông tin tài khoản qua số 0776.114.101 trước khi chuyển khoản.",
   },
   "chinh-sach-bao-hanh": {
-    title: "Chính sách bảo hành",
-    content: `## Thời gian bảo hành
-Sản phẩm được bảo hành theo thời hạn ghi trên trang chi tiết sản phẩm và theo chính sách của nhà sản xuất.
-
-## Điều kiện bảo hành
-Sản phẩm còn trong thời hạn bảo hành, có thông tin mua hàng tại GiftPro, tem và số serial/IMEI còn nguyên vẹn.
-
-## Trường hợp không áp dụng
-Sản phẩm bị rơi vỡ, vào nước, can thiệp phần cứng hoặc phần mềm trái phép.
-
-Liên hệ 0900.000.000 để được hướng dẫn tiếp nhận bảo hành.`,
+    title: "Chính sách hỗ trợ dịch vụ",
+    content: "## Hỗ trợ\nPhạm vi và thời gian hỗ trợ được thực hiện theo thỏa thuận của từng dịch vụ.\n\nLiên hệ 0776.114.101 (điện thoại, Zalo) hoặc email quoctung.work@gmail.com.",
   },
   "chinh-sach-doi-tra": {
-    title: "Chính sách đổi trả",
-    content: `## Điều kiện đổi trả
-Sản phẩm bị lỗi do nhà sản xuất được hỗ trợ đổi hoặc bảo hành theo quy định. Sản phẩm phải còn đầy đủ hộp, phụ kiện và quà tặng kèm (nếu có).
-
-## Cách thức
-Liên hệ 0900.000.000 hoặc email admin@example.com, cung cấp mã đơn hàng và mô tả vấn đề để được hướng dẫn.
-
-Thời hạn và điều kiện chi tiết áp dụng theo từng nhóm sản phẩm và được cửa hàng thông báo khi xác nhận đơn.`,
+    title: "Chính sách hủy và hoàn phí",
+    content: "## Điều kiện\nViệc hủy dịch vụ và hoàn phí được thực hiện theo thỏa thuận đã thống nhất trước khi triển khai.\n\nLiên hệ 0776.114.101 (điện thoại, Zalo) hoặc email quoctung.work@gmail.com.",
   },
   "chinh-sach-bao-mat": {
     title: "Chính sách bảo mật thông tin",
-    content: `## Thông tin chúng tôi thu thập
-Họ tên, số điện thoại, email, địa chỉ nhận hàng và nội dung liên hệ mà quý khách cung cấp khi đặt hàng hoặc gửi yêu cầu.
-
-## Mục đích sử dụng
-Xử lý đơn hàng, giao hàng, hỗ trợ bảo hành và tư vấn. Chúng tôi không bán thông tin của quý khách cho bên thứ ba.
-
-## Bảo vệ thông tin
-Mật khẩu tài khoản được mã hóa. Quyền truy cập dữ liệu khách hàng chỉ dành cho quản trị viên được phân quyền.
-
-## Quyền của quý khách
-Quý khách có thể yêu cầu xem, chỉnh sửa hoặc xóa thông tin cá nhân bằng cách liên hệ admin@example.com.`,
+    content: "## Thông tin chúng tôi thu thập\nHọ tên, số điện thoại, email và nội dung mà quý khách cung cấp khi gửi yêu cầu.\n\n## Mục đích sử dụng\nTư vấn, cung cấp dịch vụ và hỗ trợ. Chúng tôi không bán thông tin của quý khách cho bên thứ ba.\n\n## Quyền của quý khách\nQuý khách có thể yêu cầu xem, chỉnh sửa hoặc xóa thông tin cá nhân qua email quoctung.work@gmail.com.",
   },
   "dieu-khoan-mua-hang": {
-    title: "Điều khoản mua hàng",
-    content: `Khi đặt hàng tại website GiftPro, quý khách đồng ý với các điều khoản sau.
-
-## Giá và tồn kho
-Giá hiển thị là giá bán tại thời điểm đặt hàng. Cửa hàng có quyền từ chối hoặc liên hệ điều chỉnh đơn hàng trong trường hợp sản phẩm hết hàng hoặc sai sót giá hiển thị.
-
-## Xác nhận đơn
-Đơn hàng chỉ có hiệu lực sau khi cửa hàng liên hệ xác nhận.
-
-## Thông tin khách hàng
-Quý khách cam kết cung cấp thông tin chính xác để cửa hàng liên hệ và giao hàng.`,
+    title: "Điều khoản sử dụng dịch vụ",
+    content: "Khi đăng ký dịch vụ của Quốc Tùng Digital, quý khách đồng ý với các điều khoản sau.\n\n## Xác nhận dịch vụ\nDịch vụ chỉ được triển khai sau khi hai bên thống nhất phạm vi và chi phí.\n\n## Thông tin khách hàng\nQuý khách cam kết cung cấp thông tin chính xác.",
   },
   "huong-dan-mua-hang": {
-    title: "Hướng dẫn mua hàng",
-    content: `## Các bước đặt hàng
-1. Tìm sản phẩm bằng ô tìm kiếm hoặc danh mục.
-2. Chọn phiên bản (dung lượng, màu sắc) và bấm "Thêm vào giỏ".
-3. Vào giỏ hàng, kiểm tra sản phẩm và nhập mã giảm giá (nếu có).
-4. Nhập thông tin người nhận, chọn phương thức giao hàng và thanh toán.
-5. Bấm "Đặt hàng" và lưu lại mã đơn hàng.
-
-## Tra cứu đơn hàng
-Vào mục "Tra cứu đơn hàng", nhập mã đơn và số điện thoại đã dùng khi đặt hàng.
-
-## Cần tư vấn?
-Gọi 0900.000.000 để được nhân viên hỗ trợ.`,
+    title: "Hướng dẫn đăng ký dịch vụ",
+    content: "## Các bước đăng ký\n1. Gửi yêu cầu tư vấn.\n2. Trao đổi nhu cầu với chúng tôi.\n3. Xác nhận phạm vi và chi phí.\n\nLiên hệ 0776.114.101 (điện thoại, Zalo) hoặc email quoctung.work@gmail.com.",
   },
 };
 
@@ -387,9 +321,9 @@ function seedCatalog(db: Database.Database): void {
 
     for (const [slug, page] of Object.entries(PAGES)) insertPage.run(slug, page.title, page.content);
 
-    insertBanner.run("Săn deal điện thoại chính hãng", "Giá cập nhật hằng ngày – bảo hành rõ ràng tại GiftPro", "Xem điện thoại", "/danh-muc/dien-thoai", "navy", 0);
-    insertBanner.run("MacBook & iPad cho học tập, làm việc", "Tư vấn cấu hình phù hợp nhu cầu và ngân sách", "Khám phá ngay", "/danh-muc/laptop", "orange", 1);
-    insertBanner.run("Phụ kiện chính hãng giá tốt", "Sạc, cáp, pin dự phòng, ốp lưng đầy đủ", "Mua phụ kiện", "/danh-muc/phu-kien", "slate", 2);
+    insertBanner.run("Dịch vụ marketing online", "Đồng hành cùng doanh nghiệp của bạn – Quốc Tùng Digital", "Liên hệ", "/lien-he", "navy", 0);
+    insertBanner.run("Tư vấn theo nhu cầu", "Trao đổi mục tiêu và ngân sách trước khi triển khai", "Liên hệ", "/lien-he", "orange", 1);
+    insertBanner.run("Hỗ trợ 24h", "Gọi hoặc nhắn Zalo 0776.114.101", "Liên hệ", "/lien-he", "slate", 2);
 
     insertCoupon.run("TUNG50K", "fixed", 50000, 1000000, null, null);
     insertCoupon.run("WELCOME5", "percent", 5, 3000000, 500000, 100);
@@ -410,7 +344,7 @@ function seedAdmin(db: Database.Database): void {
     bcrypt.hashSync(password, 12),
   );
   if (generated) {
-    console.log("\n[GiftPro] Đã tạo tài khoản quản trị. Hãy lưu lại, mật khẩu chỉ hiển thị MỘT LẦN:");
+    console.log("\n[Quốc Tùng Digital] Đã tạo tài khoản quản trị. Hãy lưu lại, mật khẩu chỉ hiển thị MỘT LẦN:");
     console.log(`  Email: ${email}\n  Mật khẩu: ${password}\n`);
   }
 }

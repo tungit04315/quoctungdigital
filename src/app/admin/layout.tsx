@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: { default: "Quản trị", template: "%s | Quản trị GiftPro" },
+  title: { default: "Quản trị", template: "%s | Quản trị Quốc Tùng Digital" },
   robots: { index: false, follow: false },
 };
 

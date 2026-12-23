@@ -16,7 +16,7 @@ export function BrandingForm({ cfg }: { cfg: BrandingCfg }) {
             <Panel title="Logo">
               <ImageDrop name="logo" current={cfg.logo} error={fe.logo}
                 hint="Khuyến nghị: chiều cao 80–120px, nền trong suốt (jpg, png, webp, gif, avif; tối đa 2MB)." />
-              <p className="text-xs text-muted">Hiển thị ở đầu trang và chân trang. Đầu trang có nền xanh navy nên hãy dùng logo màu sáng hoặc nền trong suốt. Chưa tải logo: dùng chữ “GiftPro” mặc định.</p>
+              <p className="text-xs text-muted">Hiển thị ở đầu trang và chân trang. Đầu trang có nền xanh navy nên hãy dùng logo màu sáng hoặc nền trong suốt. Chưa tải logo: dùng chữ “Quốc Tùng Digital” mặc định.</p>
             </Panel>
             <Panel title="Favicon">
               <ImageDrop name="favicon" current={cfg.favicon} error={fe.favicon}

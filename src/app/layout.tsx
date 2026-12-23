@@ -16,10 +16,10 @@ export const viewport: Viewport = {
 const baseMetadata: Metadata = {
   metadataBase: new URL(SITE.url),
   title: {
-    default: `${SITE.name} – Điện thoại, laptop, phụ kiện chính hãng`,
+    default: `${SITE.name} – Dịch vụ marketing online`,
     template: `%s | ${SITE.name}`,
   },
-  description: `${SITE.name} (${SITE.legalName}) bán điện thoại, máy tính bảng, laptop, đồng hồ thông minh và phụ kiện chính hãng tại TP. Hồ Chí Minh. Giá cập nhật, bảo hành rõ ràng, hỗ trợ tư vấn ${SITE.phoneDisplay}.`,
+  description: `${SITE.name} cung cấp dịch vụ marketing online. Hỗ trợ tư vấn ${SITE.phoneDisplay}.`,
   applicationName: SITE.name,
   alternates: { canonical: "/" },
   openGraph: {
@@ -27,7 +27,7 @@ const baseMetadata: Metadata = {
     locale: "vi_VN",
     siteName: SITE.name,
     title: `${SITE.name} – ${SITE.tagline}`,
-    description: `Điện thoại, laptop, phụ kiện chính hãng tại TP. Hồ Chí Minh. Hotline ${SITE.phoneDisplay}.`,
+    description: `Dịch vụ marketing online. Hotline ${SITE.phoneDisplay}.`,
     url: "/",
   },
   twitter: { card: "summary", title: SITE.name, description: SITE.tagline },

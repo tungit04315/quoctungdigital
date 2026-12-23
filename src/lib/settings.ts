@@ -26,7 +26,7 @@ export interface SocialCfg {
 
 /** Nhận diện thương hiệu: logo, favicon, nội dung chân trang. Trống = dùng giao diện mặc định. */
 export interface BrandingCfg { logo: string; favicon: string; footerHtml: string; copyright: string }
-export const DEFAULT_COPYRIGHT = "© {year} {name} – GiftPro. Giá và khuyến mãi có thể thay đổi, vui lòng liên hệ để xác nhận trước khi mua.";
+export const DEFAULT_COPYRIGHT = "© {year} {name}. Mọi quyền được bảo lưu.";
 
 export { SOCIAL_TYPES } from "./settings-shared";
 
@@ -36,7 +36,7 @@ export const DEFAULT_FIREWALL = '{\n    "firewall": false\n}';
 export function companyDefaults(): Company {
   return {
     name: SITE.legalName, address: SITE.address, email: SITE.email, hotline: SITE.phoneDisplay, phone: "", phone1: "",
-    zalo: SITE.zalo, website: SITE.url, fanpage: "", mapCoords: "", mapLink: "", workingHours: "",
+    zalo: SITE.zalo, website: SITE.url, fanpage: "", mapCoords: "", mapLink: "", workingHours: "24h",
     mapIframe: "", analytics: "", searchConsole: SITE.gscVerification ? `<meta name="google-site-verification" content="${SITE.gscVerification}" />` : "",
     headJs: "", bodyJs: "", firewall: DEFAULT_FIREWALL,
   };
