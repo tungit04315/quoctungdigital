@@ -8,7 +8,6 @@ export default function NotFound() {
       <p className="mt-2 text-muted">Trang bạn tìm không tồn tại hoặc đã được di chuyển.</p>
       <div className="mt-6 flex flex-col justify-center gap-3 sm:flex-row">
         <Link href="/" className="btn btn-primary">Về trang chủ</Link>
-        <Link href="/khuyen-mai" className="btn btn-outline">Xem khuyến mãi</Link>
       </div>
     </div>
   );

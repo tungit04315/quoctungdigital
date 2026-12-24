@@ -1,6 +1,6 @@
 import Home from "@/components/home/Home";
 import HomeScripts from "@/components/home/HomeScripts";
-import { publicServices } from "@/lib/cms/services";
+import { getContent } from "@/lib/cms/content";
 
 const NOTES: Record<string, string> = {
   ok: "Đã gửi yêu cầu. Chúng tôi sẽ liên hệ lại với bạn.",
@@ -9,11 +9,11 @@ const NOTES: Record<string, string> = {
 };
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ gui?: string }> }) {
-  const [{ gui }, services] = await Promise.all([searchParams, publicServices()]);
+  const [{ gui }, content] = await Promise.all([searchParams, getContent()]);
   return (
     <>
       <link rel="stylesheet" href="/home/home.css" precedence="default" />
-      <Home services={services} />
+      <Home content={content} />
       {gui && NOTES[gui] && (
         <p role="status" className="fixed inset-x-4 top-24 z-[9999] mx-auto max-w-md rounded-xl bg-black p-4 text-center text-white shadow-xl">
           {NOTES[gui]}
