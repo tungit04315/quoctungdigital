@@ -1,55 +1,62 @@
-import Overlays from "./Overlays";
-import SiteHeader from "./SiteHeader";
-import HeroSection from "./HeroSection";
-import SaySection from "./SaySection";
-import IntroSection from "./IntroSection";
-import GlobeSection from "./GlobeSection";
-import ShowcaseSection from "./ShowcaseSection";
-import ServicesSection from "./ServicesSection";
-import ReelSection from "./ReelSection";
-import WhySection from "./WhySection";
-import ProjectsSection from "./ProjectsSection";
-import TickerSection from "./TickerSection";
-import CustomersSection from "./CustomersSection";
-import PackagesSection from "./PackagesSection";
-import ProcessSection from "./ProcessSection";
-import AppSection from "./AppSection";
-import FeedbackSection from "./FeedbackSection";
-import PartnersSection from "./PartnersSection";
-import NewsSection from "./NewsSection";
-import EpicSection from "./EpicSection";
-import ContactSection from "./ContactSection";
-import SiteFooter from "./SiteFooter";
+import { Fragment, type ReactNode } from "react";
+import { SITE } from "@/lib/config";
+import { BINDINGS } from "@/lib/cms/lists";
+import { FIXED_BLOCKS, type Content } from "@/lib/cms/schema";
+import { edit, findAll, rewrite, textOf } from "@/lib/cms/tree";
+import { SECTIONS } from "./blocks";
 
-import type { Service } from "@/lib/cms/services";
+/** Thông tin trong "Cấu hình chung" thay cho giá trị mặc định ở mọi khối. */
+function globals({ settings: c }: Content): [string, string][] {
+  const pairs: [string, string | undefined][] = [
+    [SITE.zalo, c.zalo], [`tel:${SITE.phone}`, c.phone && `tel:${c.phone}`], [SITE.phoneDisplay, c.phoneDisplay || c.phone],
+    [SITE.email, c.email], [SITE.address, c.address],
+  ];
+  return pairs.filter((p): p is [string, string] => Boolean(p[1]));
+}
 
-export default function Home({ services }: { services: Pick<Service, "title" | "desc" | "image">[] }) {
+const SOCIAL = ["messenger", "facebook", "tiktok", "youtube"] as const;
+
+function social(tree: ReactNode, settings: Record<string, string>) {
+  return edit(tree, (e) => e.type === "a", (a) => {
+    const img = findAll(a.props.children, (e) => e.type === "img")[0]?.props.alt ?? "";
+    const label = `${a.props.title ?? ""} ${a.props["aria-label"] ?? ""} ${img} ${textOf(a)}`.toLowerCase();
+    const key = SOCIAL.find((k) => label.includes(k) && settings[k]);
+    return key ? <a {...a.props} key={a.key} href={settings[key]} target="_blank" rel="noopener" /> : a;
+  });
+}
+
+export function renderBlock(name: string, content: Content): ReactNode {
+  let tree = SECTIONS[name]();
+  tree = rewrite(tree, new Map(content.blocks[name]?.overrides ?? []), globals(content));
+  for (const b of BINDINGS[name] ?? []) {
+    const rows = content.lists[b.list];
+    if (rows) tree = b.bind(tree, rows, content.lists);
+  }
+  const { logo } = content.settings;
+  if (logo) tree = edit(tree, (e) => e.type === "img" && /logo/i.test(`${e.props.className ?? ""} ${e.props.alt ?? ""}`), (e) => <img {...e.props} key={e.key} src={logo} />);
+  const { video } = content.settings;
+  if (video) tree = edit(tree, (e) => e.type === "video", (e) => <video {...e.props} key={e.key} data-src={video} data-src-mobile={video} />);
+  return social(tree, content.settings);
+}
+
+/** Danh sách của khối đang trống (đã quản lý nhưng không có mục nào) thì ẩn cả khối. */
+const emptied = (name: string, c: Content) =>
+  !["header", "contact"].includes(name) && (BINDINGS[name] ?? []).some((b) => c.lists[b.list]?.length === 0);
+
+export default function Home({ content }: { content: Content }) {
+  const order = (n: string, i: number) => content.blocks[n]?.order ?? (i + 1) * 10;
+  const main = Object.keys(SECTIONS)
+    .filter((n) => !FIXED_BLOCKS.includes(n))
+    .map((n, i) => ({ n, o: order(n, i) }))
+    .filter(({ n }) => !content.blocks[n]?.hidden && !emptied(n, content))
+    .sort((a, b) => a.o - b.o);
   return (
     <>
-      <SiteHeader />
+      {renderBlock("header", content)}
       <main className="hm-main" id="hm-main">
-        <HeroSection />
-        <SaySection />
-        <IntroSection />
-        <GlobeSection />
-        <ShowcaseSection />
-        <ServicesSection services={services} />
-        <ReelSection />
-        <WhySection />
-        <ProjectsSection />
-        <TickerSection />
-        <CustomersSection />
-        <PackagesSection />
-        <ProcessSection />
-        <AppSection />
-        <FeedbackSection />
-        <PartnersSection />
-        <NewsSection />
-        <EpicSection />
-        <ContactSection needs={services.map((s) => s.title)} />
-        <SiteFooter />
+        {main.map(({ n }) => <Fragment key={n}>{renderBlock(n, content)}</Fragment>)}
       </main>
-      <Overlays />
+      {renderBlock("overlays", content)}
     </>
   );
 }

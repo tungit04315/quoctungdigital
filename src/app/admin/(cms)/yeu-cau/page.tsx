@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { ConfirmButton } from "@/components/admin/ConfirmButton";
 import { PageTitle } from "@/components/admin/PageTitle";
 import { requireAdmin } from "@/lib/auth";
-import { db } from "@/lib/cms/firebase";
+import { NotConfigured } from "@/components/cms/NotConfigured";
+import { db, firebaseEnabled } from "@/lib/cms/firebase";
 import { deleteLead, setLeadStatus } from "../actions";
 
 export const metadata: Metadata = { title: "Yêu cầu tư vấn" };
@@ -10,6 +11,7 @@ interface Lead { name: string; phone: string; message: string; status: string; c
 
 export default async function Leads() {
   await requireAdmin();
+  if (!firebaseEnabled()) return <NotConfigured />;
   const snap = await db().collection("contacts").orderBy("createdAt", "desc").limit(200).get();
   const rows = snap.docs.map((d) => ({ ...(d.data() as Lead), id: d.id }));
   return (

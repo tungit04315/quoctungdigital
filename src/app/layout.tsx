@@ -1,10 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import { SITE } from "@/lib/config";
-import { getBranding, getCompany, gscToken } from "@/lib/settings";
+import { getContent } from "@/lib/cms/content";
 import { Toaster } from "@/components/toast/Toaster";
 
-// Dữ liệu cửa hàng (giá, tồn kho, đăng nhập) luôn được render mới theo từng yêu cầu.
+// Nội dung lấy từ CMS (có lưu đệm) nên trang được render theo từng yêu cầu.
 export const dynamic = "force-dynamic";
 
 export const viewport: Viewport = {
@@ -34,27 +34,33 @@ const baseMetadata: Metadata = {
   robots: { index: true, follow: true },
 };
 
-// Mã xác minh Google Search Console và favicon lấy từ trang quản trị (Cấu hình chung, Logo & Favicon).
-const ICON_TYPE: Record<string, string> = { png: "image/png", jpg: "image/jpeg", webp: "image/webp", gif: "image/gif", avif: "image/avif" };
-
-export function generateMetadata(): Metadata {
-  const token = gscToken(getCompany().searchConsole);
-  const { favicon } = getBranding();
-  const meta: Metadata = token ? { ...baseMetadata, verification: { google: token } } : { ...baseMetadata };
-  if (favicon) {
-    const type = ICON_TYPE[favicon.split(".").pop() ?? ""];
-    meta.icons = { icon: [{ url: favicon, ...(type ? { type } : {}) }], shortcut: favicon, apple: favicon };
+// Tiêu đề, mô tả, favicon và mã Google Search Console lấy từ "Cấu hình chung".
+export async function generateMetadata(): Promise<Metadata> {
+  const { settings: c } = await getContent();
+  const meta: Metadata = { ...baseMetadata };
+  if (c.phone || c.phoneDisplay) {
+    const phone = c.phoneDisplay || c.phone;
+    meta.description = `${SITE.name} cung cấp dịch vụ marketing online. Hỗ trợ tư vấn ${phone}.`;
+    meta.openGraph = { ...baseMetadata.openGraph, description: `Dịch vụ marketing online. Hotline ${phone}.` };
   }
+  if (c.seoTitle) meta.title = { default: c.seoTitle, template: `%s | ${SITE.name}` };
+  if (c.seoDesc) meta.description = c.seoDesc;
+  if (c.seoTitle || c.seoDesc || c.ogImage) {
+    meta.openGraph = {
+      ...meta.openGraph,
+      ...(c.seoTitle ? { title: c.seoTitle } : {}), ...(c.seoDesc ? { description: c.seoDesc } : {}), ...(c.ogImage ? { images: [c.ogImage] } : {}),
+    };
+  }
+  // Chấp nhận cả thẻ meta đầy đủ lẫn riêng mã xác minh.
+  const token = (c.gsc?.match(/content=["']([\w-]+)["']/)?.[1] ?? c.gsc ?? "").trim();
+  if (/^[\w-]+$/.test(token)) meta.verification = { google: token };
+  if (c.favicon) meta.icons = { icon: c.favicon, shortcut: c.favicon, apple: c.favicon };
   return meta;
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="vi" suppressHydrationWarning>
-      <head>
-        {/* Font Awesome (bản miễn phí) cho biểu tượng nút mạng xã hội do quản trị dán mã. Có thể tự host để không phụ thuộc CDN. */}
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" crossOrigin="anonymous" referrerPolicy="no-referrer" />
-      </head>
       <body className="flex min-h-screen flex-col">
         {children}
         <Toaster />

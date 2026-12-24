@@ -12,12 +12,12 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
   const { next } = await searchParams;
   const safe = next && (next === "/admin" || next.startsWith("/admin/")) && !next.startsWith("//") && !next.includes("\\") ? next : "/admin";
   const user = await getCurrentUser();
-  if (user?.role === "admin") redirect(safe);
+  if (user) redirect(safe);
 
   const features = [
-    { icon: "orders", text: "Theo dõi và xử lý đơn hàng theo thời gian thực" },
-    { icon: "product", text: "Quản lý sản phẩm, phiên bản, giá và tồn kho" },
-    { icon: "promo", text: "Mã giảm giá, banner và nội dung trang" },
+    { icon: "window", text: "Sửa chữ, ảnh và thứ tự các khối trang chủ" },
+    { icon: "file", text: "Quản lý menu, dịch vụ, dự án, bảng giá và bài viết" },
+    { icon: "message", text: "Theo dõi yêu cầu tư vấn từ khách hàng" },
   ] as const;
 
   return (
@@ -27,12 +27,12 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
           <div className="adm-login-grid" aria-hidden="true" />
           <div className="relative z-10 flex w-full flex-col justify-between p-12 xl:p-16">
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#2563eb] text-base font-extrabold text-white">TM</span>
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#2563eb] text-base font-extrabold text-white">QT</span>
               <div className="leading-tight"><p className="text-lg font-extrabold text-white">{SITE.name}</p><p className="text-xs text-slate-400">Hệ thống quản trị</p></div>
             </div>
             <div className="max-w-md">
-              <h1 className="text-4xl font-extrabold leading-tight text-white">Quản lý cửa hàng gọn gàng, rõ ràng, an toàn.</h1>
-              <p className="mt-4 text-slate-300">Một nơi duy nhất để vận hành bán hàng: đơn hàng, kho, khuyến mãi và nội dung website.</p>
+              <h1 className="text-4xl font-extrabold leading-tight text-white">Cập nhật website gọn gàng, rõ ràng, an toàn.</h1>
+              <p className="mt-4 text-slate-300">Một nơi duy nhất để cập nhật nội dung website và chăm sóc khách hàng.</p>
               <ul className="mt-8 space-y-4">
                 {features.map((f) => (
                   <li key={f.text} className="flex items-center gap-3 text-sm text-slate-200">
@@ -48,7 +48,7 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
         <section className="flex items-center justify-center px-5 py-10 sm:px-10">
           <div className="w-full max-w-sm">
             <div className="mb-8 flex items-center gap-3 lg:hidden">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-sm font-extrabold" style={{ color: "#fff" }}>TM</span>
+              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-sm font-extrabold" style={{ color: "#fff" }}>QT</span>
               <div className="leading-tight"><p className="font-extrabold text-navy">{SITE.name}</p><p className="text-xs text-muted">Hệ thống quản trị</p></div>
             </div>
             <div className="mb-6">
@@ -57,7 +57,7 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
               <p className="mt-1 text-sm text-muted">Đăng nhập bằng tài khoản quản trị để tiếp tục.</p>
             </div>
             <div className="card p-6"><AdminLoginForm next={safe} /></div>
-            <p className="mt-6 text-center text-sm text-muted"><Link href="/" className="font-semibold text-brand hover:underline">← Về website bán hàng</Link></p>
+            <p className="mt-6 text-center text-sm text-muted"><Link href="/" className="font-semibold text-brand hover:underline">← Về website</Link></p>
           </div>
         </section>
       </div>

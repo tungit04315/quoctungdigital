@@ -1,19 +1,22 @@
-import { redirect } from "next/navigation";
 import { AdminShell, type NavGroup } from "@/components/admin/AdminShell";
 import { requireAdmin } from "@/lib/auth";
 import { db, firebaseEnabled } from "@/lib/cms/firebase";
+import { COLLECTIONS } from "@/lib/cms/schema";
 import { SITE } from "@/lib/config";
 
 export default async function CmsLayout({ children }: { children: React.ReactNode }) {
   const user = await requireAdmin();
-  if (!firebaseEnabled()) redirect("/admin");
-  const newContacts = (await db().collection("contacts").where("status", "==", "new").count().get()).data().count;
+  const newContacts = firebaseEnabled() ? (await db().collection("contacts").where("status", "==", "new").count().get()).data().count : 0;
   const groups: NavGroup[] = [
-    { title: "Nội dung trang chủ", items: [{ href: "/admin/dich-vu", label: "Dịch vụ", icon: "file" }] },
+    { title: "Trang chủ", items: [
+      { href: "/admin/khoi", label: "Khối & nội dung", icon: "window" },
+      { href: "/admin/cau-hinh", label: "Cấu hình chung", icon: "settings" },
+    ] },
+    { title: "Danh sách", items: Object.entries(COLLECTIONS).map(([k, c]) => ({ href: `/admin/${k}`, label: c.label, icon: "file" as const })) },
     { title: "Khách hàng", items: [{ href: "/admin/yeu-cau", label: "Yêu cầu tư vấn", icon: "message", badge: newContacts }] },
   ];
   return (
-    <AdminShell shop={false} brand={SITE.name} user={{ name: user.name, email: user.email }} groups={groups} alerts={{ pendingOrders: 0, newContacts }}>
+    <AdminShell brand={SITE.name} user={user} groups={groups} newContacts={newContacts}>
       {children}
     </AdminShell>
   );

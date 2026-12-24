@@ -1,13 +1,10 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  // Dữ liệu cửa hàng (giá, tồn kho, khuyến mãi) thay đổi liên tục và nằm trong SQLite,
-  // nên dùng mô hình render theo yêu cầu thay vì Cache Components.
   cacheComponents: false,
   partialPrefetching: false,
-  serverExternalPackages: ["better-sqlite3"],
-  // Cho phép tải lên tối đa vài ảnh sản phẩm (mỗi ảnh ≤ 5MB) trong một lần lưu.
-  experimental: { serverActions: { bodySizeLimit: "16mb" } },
+  // Ảnh tải lên qua trang quản trị (Vercel giới hạn mỗi yêu cầu khoảng 4,5 MB).
+  experimental: { serverActions: { bodySizeLimit: "4.5mb" } },
   turbopack: {
     rules: {
       "*.css": {

@@ -1,6 +1,6 @@
 import { SITE } from "@/lib/config";
 
-export default function ContactSection({ needs }: { needs: string[] }) {
+export default function ContactSection() {
   return (
       <section className="hm-contact" id="hm-contact" data-hm-dot="Liên hệ">
         <div className="hm-wrap">
@@ -165,8 +165,22 @@ export default function ContactSection({ needs }: { needs: string[] }) {
                       <option value="0">
                         Bạn cần tư vấn về
                       </option>
-                      {needs.map((n) => <option key={n} value={n}>{n}</option>)}
-                      <option value="Nhu cầu khác">Nhu cầu khác</option>
+                      {" "}
+                      <option value="Thiết kế website">
+                        Thiết kế website
+                      </option>
+                      {" "}
+                      <option value="Quản trị Website">
+                        Quản trị Website
+                      </option>
+                      {" "}
+                      <option value="Thiết kế Logo ">
+                        {"Thiết kế Logo "}
+                      </option>
+                      {" "}
+                      <option value="Thiết kế Hồ Sơ Năng Lực">
+                        Thiết kế Hồ Sơ Năng Lực
+                      </option>
                     </select>
                     {" "}
                     <small>
