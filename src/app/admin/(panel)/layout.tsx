@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+import { firebaseEnabled } from "@/lib/cms/firebase";
 import { requireAdmin } from "@/lib/auth";
 import { getDb } from "@/lib/db";
 import { SITE } from "@/lib/config";
@@ -6,6 +8,7 @@ import { AdminShell, type NavGroup } from "@/components/admin/AdminShell";
 export default async function AdminPanelLayout({ children }: { children: React.ReactNode }) {
   // Kiểm tra quyền ở layout; mỗi trang và mỗi server action cũng tự kiểm tra lại ở phía server.
   const user = await requireAdmin();
+  if (firebaseEnabled()) redirect("/admin/dich-vu");
   const db = getDb();
   const avatar = (db.prepare("SELECT avatar FROM users WHERE id = ?").get(user.id) as { avatar: string } | undefined)?.avatar || "";
   const pendingOrders = (db.prepare("SELECT COUNT(*) AS n FROM orders WHERE status = 'pending'").get() as { n: number }).n;

@@ -5,6 +5,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import bcrypt from "bcryptjs";
 import { getDb } from "@/lib/db";
+import { firebaseEnabled, verifyAdminPassword } from "@/lib/cms/firebase";
 import { clientKey, createSession, destroySession, getCurrentUser, logAccess, rateLimit, requireAdmin } from "@/lib/auth";
 import { isValidVnPhone, normalizePhone } from "@/lib/format";
 import { removeUpload, saveImage } from "@/lib/uploads";
@@ -392,6 +393,13 @@ export async function adminLogin(_prev: AdminState, fd: FormData): Promise<Admin
   const key = await clientKey();
   if (!rateLimit(`admin-login:${key}`, 8, 10 * 60_000) || !rateLimit(`admin-login-email:${email}`, 6, 10 * 60_000)) {
     return { error: "Đăng nhập sai quá nhiều lần. Vui lòng thử lại sau ít phút." };
+  }
+  if (firebaseEnabled()) {
+    if (!(await verifyAdminPassword(email, password))) return { error: "Email hoặc mật khẩu không đúng, hoặc tài khoản không có quyền quản trị." };
+    await createSession(0, fd.get("remember") === "on", email);
+    await flash("success", "Đăng nhập quản trị thành công.");
+    const next = safeAdminNext(fd.get("next"));
+    redirect(next === "/admin" ? "/admin/dich-vu" : next);
   }
   const user = getDb().prepare("SELECT id, password_hash, role FROM users WHERE email = ?").get(email) as { id: number; password_hash: string; role: string } | undefined;
   // So khớp băm cả khi không có tài khoản để thời gian phản hồi không lộ email tồn tại.

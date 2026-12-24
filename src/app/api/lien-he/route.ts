@@ -1,4 +1,5 @@
 import { clientKey, rateLimit } from "@/lib/auth";
+import { firebaseEnabled, db } from "@/lib/cms/firebase";
 import { getDb } from "@/lib/db";
 
 const back = (state: "ok" | "loi" | "cho") =>
@@ -14,6 +15,12 @@ export async function POST(req: Request) {
   if (!name || !/^[\d\s.+-]{8,}$/.test(phone)) return back("loi");
   if (!rateLimit(`contact:${await clientKey()}`, 5, 600_000)) return back("cho");
   const message = need && need !== "0" ? `Cần tư vấn: ${need}` : "Đăng ký thiết kế từ trang chủ";
-  getDb().prepare("INSERT INTO contacts (name, phone, message) VALUES (?, ?, ?)").run(name, phone, message);
+  try {
+    if (firebaseEnabled()) await db().collection("contacts").add({ name, phone, message, status: "new", createdAt: new Date().toISOString() });
+    else getDb().prepare("INSERT INTO contacts (name, phone, message) VALUES (?, ?, ?)").run(name, phone, message);
+  } catch (e) {
+    console.error("Không lưu được yêu cầu tư vấn:", e);
+    return back("loi");
+  }
   return back("ok");
 }
