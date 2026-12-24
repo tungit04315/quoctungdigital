@@ -21,7 +21,9 @@ import EpicSection from "./EpicSection";
 import ContactSection from "./ContactSection";
 import SiteFooter from "./SiteFooter";
 
-export default function Home() {
+import type { Service } from "@/lib/cms/services";
+
+export default function Home({ services }: { services: Pick<Service, "title" | "desc" | "image">[] }) {
   return (
     <>
       <SiteHeader />
@@ -31,7 +33,7 @@ export default function Home() {
         <IntroSection />
         <GlobeSection />
         <ShowcaseSection />
-        <ServicesSection />
+        <ServicesSection services={services} />
         <ReelSection />
         <WhySection />
         <ProjectsSection />
@@ -44,7 +46,7 @@ export default function Home() {
         <PartnersSection />
         <NewsSection />
         <EpicSection />
-        <ContactSection />
+        <ContactSection needs={services.map((s) => s.title)} />
         <SiteFooter />
       </main>
       <Overlays />

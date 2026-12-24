@@ -18,12 +18,14 @@ interface Props {
   groups: NavGroup[];
   alerts: { pendingOrders: number; newContacts: number };
   children: React.ReactNode;
+  /** false: ẩn ô tìm đơn hàng và thông báo của phần cửa hàng. */
+  shop?: boolean;
 }
 
 const CRUMBS: Record<string, string> = {
   "don-hang": "Đơn hàng", "san-pham": "Sản phẩm", "danh-muc": "Danh mục", "cap-1": "Danh mục cấp 1", "cap-2": "Danh mục cấp 2", "cap-3": "Danh mục cấp 3", "thuong-hieu": "Thương hiệu", "khuyen-mai": "Mã giảm giá",
   "khach-hang": "Khách hàng", "lien-he": "Yêu cầu tư vấn", "noi-dung": "Nội dung trang", seo: "SEO các trang", banner: "Banner & slideshow", "giao-dien": "Logo, Favicon & Footer", "tai-khoan": "Tài khoản của tôi", moi: "Thêm mới",
-  "cau-hinh-chung": "Cấu hình chung", popup: "Cấu hình popup", hotline: "Cấu hình điện thoại", "mang-xa-hoi": "Cấu hình mạng xã hội",
+  "cau-hinh-chung": "Cấu hình chung", "dich-vu": "Dịch vụ", "yeu-cau": "Yêu cầu tư vấn", popup: "Cấu hình popup", hotline: "Cấu hình điện thoại", "mang-xa-hoi": "Cấu hình mạng xã hội",
 };
 
 // Sở thích giao diện (thu gọn menu, sáng/tối) lưu ở localStorage; đọc qua useSyncExternalStore để an toàn khi hydrate.
@@ -48,7 +50,7 @@ function useClickAway(open: boolean, close: () => void) {
   return ref;
 }
 
-export function AdminShell({ brand, user, groups, alerts, children }: Props) {
+export function AdminShell({ brand, user, groups, alerts, children, shop = true }: Props) {
   const pathname = usePathname();
   const router = useRouter();
   const [drawer, setDrawer] = useState(false);
@@ -182,10 +184,10 @@ export function AdminShell({ brand, user, groups, alerts, children }: Props) {
         <header className="adm-header">
           <div className="flex h-16 items-center gap-2 px-4 sm:px-6">
             <button type="button" className="adm-iconbtn lg:hidden" onClick={() => setDrawer(true)} aria-label="Mở menu" aria-expanded={drawer}><Icon name="menu" /></button>
-            <form onSubmit={onSearch} role="search" className="relative hidden max-w-md flex-1 md:block">
+            {shop && <form onSubmit={onSearch} role="search" className="relative hidden max-w-md flex-1 md:block">
               <Icon name="search" size={17} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
               <input name="q" className="input !pl-9" placeholder="Tìm đơn hàng: mã đơn, SĐT, tên khách…" aria-label="Tìm đơn hàng" maxLength={60} />
-            </form>
+            </form>}
             <div className="ml-auto flex items-center gap-1">
               <button type="button" className="adm-iconbtn" onClick={toggleTheme} aria-label={theme === "dark" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}>
                 <Icon name={theme === "dark" ? "sun" : "moon"} />
@@ -198,8 +200,8 @@ export function AdminShell({ brand, user, groups, alerts, children }: Props) {
                 {bell && (
                   <div className="adm-menu" role="menu">
                     <p className="px-3 py-2 text-xs font-bold uppercase tracking-wide text-muted">Cần xử lý</p>
-                    <Link href="/admin/don-hang?status=pending" role="menuitem"><Icon name="orders" size={17} /><span className="flex-1">Đơn chờ xác nhận</span><b>{alerts.pendingOrders}</b></Link>
-                    <Link href="/admin/lien-he" role="menuitem"><Icon name="message" size={17} /><span className="flex-1">Yêu cầu tư vấn mới</span><b>{alerts.newContacts}</b></Link>
+                    {shop && <Link href="/admin/don-hang?status=pending" role="menuitem"><Icon name="orders" size={17} /><span className="flex-1">Đơn chờ xác nhận</span><b>{alerts.pendingOrders}</b></Link>}
+                    <Link href={shop ? "/admin/lien-he" : "/admin/yeu-cau"} role="menuitem"><Icon name="message" size={17} /><span className="flex-1">Yêu cầu tư vấn mới</span><b>{alerts.newContacts}</b></Link>
                   </div>
                 )}
               </div>
@@ -214,14 +216,18 @@ export function AdminShell({ brand, user, groups, alerts, children }: Props) {
                   <div className="adm-menu" role="menu">
                     <div className="border-b border-line px-3 py-2"><p className="truncate text-sm font-bold">{user.name}</p><p className="truncate text-xs text-muted">{user.email}</p></div>
                     <div className="pt-1">
+                      {shop && <>
                       <Link href="/admin/tai-khoan" role="menuitem"><Icon name="user" size={17} />Thông tin tài khoản</Link>
                       <Link href="/admin/hotline" role="menuitem"><Icon name="call" size={17} />Cấu hình điện thoại</Link>
                       <Link href="/admin/mang-xa-hoi" role="menuitem"><Icon name="share" size={17} />Cấu hình mạng xã hội</Link>
                       <Link href="/admin/popup" role="menuitem"><Icon name="window" size={17} />Cấu hình popup</Link>
                       <Link href="/admin/cau-hinh-chung" role="menuitem"><Icon name="settings" size={17} />Cấu hình chung</Link>
+                      </>}
+                      {shop && <>
                       <form action={clearCache} onSubmit={() => setMenu(false)}><button type="submit" role="menuitem"><Icon name="broom" size={17} />Xóa files cache</button></form>
                       <Link href="/admin/tai-khoan?tab=lich-su" role="menuitem"><Icon name="history" size={17} />Lịch sử truy cập</Link>
                       <Link href="/admin/tai-khoan?tab=doi-mat-khau" role="menuitem"><Icon name="key" size={17} />Đổi mật khẩu</Link>
+                      </>}
                       <a href="/" target="_blank" rel="noopener" role="menuitem"><Icon name="external" size={17} />Xem website</a>
                     </div>
                     <form action={adminLogout} className="mt-1 border-t border-line pt-1">

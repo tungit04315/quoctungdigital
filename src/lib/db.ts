@@ -3,7 +3,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { seedIfEmpty } from "./seed";
 
-const DATA_DIR = path.resolve(/* turbopackIgnore: true */ process.env.DATA_DIR || "./data");
+const DATA_DIR = path.resolve(/* turbopackIgnore: true */ process.env.DATA_DIR || (process.env.VERCEL ? "/tmp/data" : "./data"));
 
 const SCHEMA = `
 CREATE TABLE IF NOT EXISTS categories (

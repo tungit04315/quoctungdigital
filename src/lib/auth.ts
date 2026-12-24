@@ -2,6 +2,7 @@ import { SignJWT, jwtVerify } from "jose";
 import { cookies } from "next/headers";
 import { notFound, redirect } from "next/navigation";
 import { getDb } from "./db";
+import { firebaseEnabled } from "./cms/firebase";
 
 const COOKIE = "gp_session";
 const MAX_AGE = 60 * 60 * 24 * 14; // 14 ngày
@@ -25,9 +26,10 @@ const secureCookie = () => (process.env.NEXT_PUBLIC_SITE_URL || "").startsWith("
 // remember = false: cookie phiên (đóng trình duyệt là hết) và token chỉ có hiệu lực 12 giờ.
 const SHORT_AGE = 60 * 60 * 12;
 
-export async function createSession(userId: number, remember = true): Promise<void> {
+// userId = 0 cùng email: phiên quản trị xác thực bằng Firebase.
+export async function createSession(userId: number, remember = true, email?: string): Promise<void> {
   const age = remember ? MAX_AGE : SHORT_AGE;
-  const token = await new SignJWT({ uid: userId })
+  const token = await new SignJWT({ uid: userId, ...(email ? { fb: email } : {}) })
     .setProtectedHeader({ alg: "HS256" })
     .setIssuedAt()
     .setExpirationTime(`${age}s`)
@@ -47,6 +49,13 @@ export async function getCurrentUser(): Promise<SessionUser | null> {
   if (!token) return null;
   try {
     const { payload } = await jwtVerify(token, secretKey());
+    if (firebaseEnabled()) {
+      // Đổi ADMIN_EMAIL thì phiên cũ hết hiệu lực; không nhận phiên của tài khoản SQLite.
+      const admin = (process.env.ADMIN_EMAIL || "").trim().toLowerCase();
+      if (!admin || payload.fb !== admin) return null;
+      return { id: 0, name: "Quản trị viên", email: admin, phone: "", address: "", role: "admin" };
+    }
+    if (payload.fb) return null;
     const user = getDb()
       .prepare("SELECT id, name, email, phone, address, role FROM users WHERE id = ?")
       .get(Number(payload.uid)) as SessionUser | undefined;
