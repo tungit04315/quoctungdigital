@@ -1,5 +1,6 @@
 import Home from "@/components/home/Home";
 import HomeScripts from "@/components/home/HomeScripts";
+import SiteExtras from "@/components/SiteExtras";
 import { getContent } from "@/lib/cms/content";
 
 const NOTES: Record<string, string> = {
@@ -10,6 +11,7 @@ const NOTES: Record<string, string> = {
 
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ gui?: string }> }) {
   const [{ gui }, content] = await Promise.all([searchParams, getContent()]);
+  const c = content.settings;
   return (
     <>
       <link rel="stylesheet" href="/home/home.css" precedence="default" />
@@ -20,6 +22,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         </p>
       )}
       <HomeScripts />
+      <SiteExtras popup={c.popupOn && (c.popupImage || c.popupTitle) ? { image: c.popupImage || "", title: c.popupTitle || "", link: /^https:\/\//i.test(c.popupLink || "") ? c.popupLink : "" } : undefined} />
     </>
   );
 }
