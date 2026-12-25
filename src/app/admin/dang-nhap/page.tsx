@@ -4,7 +4,9 @@ import { redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth";
 import { SITE } from "@/lib/config";
 import { AdminLoginForm } from "@/components/admin/AdminLoginForm";
+import { BrandMark } from "@/components/admin/BrandMark";
 import { Icon } from "@/components/admin/Icon";
+import { getContent } from "@/lib/cms/content";
 
 export const metadata: Metadata = { title: "Đăng nhập quản trị" };
 
@@ -13,6 +15,8 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
   const safe = next && (next === "/admin" || next.startsWith("/admin/")) && !next.startsWith("//") && !next.includes("\\") ? next : "/admin";
   const user = await getCurrentUser();
   if (user) redirect(safe);
+
+  const { favicon } = (await getContent()).settings;
 
   const features = [
     { icon: "window", text: "Sửa chữ, ảnh và thứ tự các khối trang chủ" },
@@ -27,7 +31,7 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
           <div className="adm-login-grid" aria-hidden="true" />
           <div className="relative z-10 flex w-full flex-col justify-between p-12 xl:p-16">
             <div className="flex items-center gap-3">
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-[#2563eb] text-base font-extrabold text-white">QT</span>
+              <BrandMark src={favicon} size={44} />
               <div className="leading-tight"><p className="text-lg font-extrabold text-white">{SITE.name}</p><p className="text-xs text-slate-400">Hệ thống quản trị</p></div>
             </div>
             <div className="max-w-md">
@@ -48,7 +52,7 @@ export default async function AdminLoginPage({ searchParams }: { searchParams: P
         <section className="flex items-center justify-center px-5 py-10 sm:px-10">
           <div className="w-full max-w-sm">
             <div className="mb-8 flex items-center gap-3 lg:hidden">
-              <span className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand text-sm font-extrabold" style={{ color: "#fff" }}>QT</span>
+              <BrandMark src={favicon} size={40} />
               <div className="leading-tight"><p className="font-extrabold text-navy">{SITE.name}</p><p className="text-xs text-muted">Hệ thống quản trị</p></div>
             </div>
             <div className="mb-6">

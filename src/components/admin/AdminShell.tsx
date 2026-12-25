@@ -2,6 +2,7 @@
 "use client";
 
 import Link from "next/link";
+import { BrandMark } from "./BrandMark";
 import { usePathname, useRouter } from "next/navigation";
 import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { Icon, type IconName } from "./Icon";
@@ -17,6 +18,7 @@ interface Props {
   user: { name: string; email: string; avatar?: string };
   groups: NavGroup[];
   newContacts: number;
+  favicon?: string;
   children: React.ReactNode;
 }
 
@@ -48,7 +50,7 @@ function useClickAway(open: boolean, close: () => void) {
   return ref;
 }
 
-export function AdminShell({ brand, user, groups, newContacts, children }: Props) {
+export function AdminShell({ brand, user, groups, newContacts, favicon, children }: Props) {
   const pathname = usePathname();
   const router = useRouter();
   const [drawer, setDrawer] = useState(false);
@@ -116,7 +118,7 @@ export function AdminShell({ brand, user, groups, newContacts, children }: Props
 
       <aside className="adm-sidebar" data-open={drawer} aria-label="Điều hướng quản trị">
         <div className="flex h-16 shrink-0 items-center gap-3 border-b border-line px-4">
-          <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-brand text-sm font-extrabold text-white" style={{ color: "#fff" }}>QT</span>
+          <BrandMark src={favicon} size={36} />
           <div className="adm-brand-text min-w-0 leading-tight">
             <p className="truncate text-sm font-extrabold text-navy">{brand}</p>
             <p className="text-[11px] text-muted">Hệ thống quản trị</p>

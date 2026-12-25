@@ -1,5 +1,6 @@
 import { AdminShell, type NavGroup } from "@/components/admin/AdminShell";
 import { requireAdmin } from "@/lib/auth";
+import { getContent } from "@/lib/cms/content";
 import { db, firebaseEnabled } from "@/lib/cms/firebase";
 import { COLLECTIONS } from "@/lib/cms/schema";
 import { SITE } from "@/lib/config";
@@ -9,6 +10,7 @@ const list = (k: string) => ({ href: `/admin/${k}`, label: COLLECTIONS[k].label 
 export default async function CmsLayout({ children }: { children: React.ReactNode }) {
   const user = await requireAdmin();
   const enabled = firebaseEnabled();
+  const { favicon } = (await getContent()).settings;
   const [count, profile] = enabled
     ? await Promise.all([db().collection("contacts").where("status", "==", "new").count().get(), db().collection("config").doc("profile").get()])
     : [null, null];
@@ -38,7 +40,7 @@ export default async function CmsLayout({ children }: { children: React.ReactNod
     ] },
   ];
   return (
-    <AdminShell brand={SITE.name} user={{ name: String(p?.name || user.name), email: user.email, avatar: String(p?.avatar || "") }} groups={groups} newContacts={newContacts}>
+    <AdminShell brand={SITE.name} user={{ name: String(p?.name || user.name), email: user.email, avatar: String(p?.avatar || "") }} groups={groups} newContacts={newContacts} favicon={favicon}>
       {children}
     </AdminShell>
   );
