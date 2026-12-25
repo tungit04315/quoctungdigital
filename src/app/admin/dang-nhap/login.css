@@ -1,0 +1,58 @@
+/* Hiệu ứng riêng cho trang đăng nhập quản trị. Chỉ chuyển động khi người dùng không tắt hiệu ứng. */
+
+/* Đốm sáng cực quang ở cột trái */
+.fx-blob { position: absolute; border-radius: 50%; filter: blur(70px); pointer-events: none; opacity: .55; }
+.fx-blob-1 { width: 420px; height: 420px; left: -120px; top: -100px; background: #2563eb; }
+.fx-blob-2 { width: 360px; height: 360px; right: -100px; bottom: -80px; background: #06b6d4; opacity: .35; }
+.fx-blob-3 { width: 280px; height: 280px; left: 40%; top: 40%; background: #7c3aed; opacity: .28; }
+
+/* Quầng sáng đi theo con trỏ */
+.fx-spot { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .4s;
+  background: radial-gradient(340px circle at var(--mx, 50%) var(--my, 50%), rgb(96 165 250 / .2), transparent 70%); }
+.adm-login-brand:hover .fx-spot { opacity: 1; }
+
+.fx-logo { position: relative; border-radius: .9rem; box-shadow: 0 0 0 1px rgb(255 255 255 / .12), 0 0 28px rgb(59 130 246 / .55); }
+.fx-shine-text { background: linear-gradient(100deg, #60a5fa, #67e8f9, #c4b5fd, #60a5fa); background-size: 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+.fx-feature { border: 1px solid transparent; border-radius: .9rem; padding: .5rem; margin-inline: -.5rem; transition: transform .25s, background .25s, border-color .25s; }
+.fx-feature:hover { transform: translateX(8px); background: rgb(255 255 255 / .06); border-color: rgb(125 211 252 / .25); }
+.fx-feature > span { transition: background .25s, color .25s, transform .25s; }
+.fx-feature:hover > span { background: #2563eb; color: #fff; transform: rotate(-8deg) scale(1.08); }
+
+/* Cột phải */
+.fx-side { position: relative; overflow: hidden; }
+.fx-side::before, .fx-side::after { content: ""; position: absolute; width: 340px; height: 340px; border-radius: 50%; filter: blur(80px); pointer-events: none; }
+.fx-side::before { right: -120px; top: -100px; background: rgb(37 99 235 / .18); }
+.fx-side::after { left: -130px; bottom: -110px; background: rgb(6 182 212 / .16); }
+
+/* Thẻ đăng nhập viền chuyển màu */
+.fx-card { position: relative; border-radius: 1.1rem; padding: 2px; overflow: hidden; box-shadow: 0 24px 60px -24px rgb(37 99 235 / .45); }
+.fx-card::before { content: ""; position: absolute; left: 50%; top: 50%; width: 160%; aspect-ratio: 1; translate: -50% -50%;
+  background: conic-gradient(from 0deg, transparent 0 55%, #2563eb 70%, #22d3ee 80%, transparent 92%); }
+.fx-card > .card { position: relative; border-radius: calc(1.1rem - 2px); }
+.fx-card .input { transition: border-color .2s, box-shadow .2s, transform .2s; }
+.fx-card .input:focus { transform: translateY(-1px); box-shadow: 0 0 0 4px rgb(37 99 235 / .16), 0 10px 22px -14px rgb(37 99 235 / .7); }
+.fx-card button[type="submit"] { position: relative; overflow: hidden; background-image: linear-gradient(100deg, #2563eb, #1d4ed8 45%, #0891b2); transition: transform .2s, box-shadow .2s; }
+.fx-card button[type="submit"]:not(:disabled):hover { transform: translateY(-2px); box-shadow: 0 14px 28px -12px rgb(37 99 235 / .8); }
+.fx-card button[type="submit"]:not(:disabled):active { transform: translateY(0); }
+.fx-card button[type="submit"]::after { content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; transform: skewX(-20deg);
+  background: linear-gradient(90deg, transparent, rgb(255 255 255 / .45), transparent); }
+.fx-card button[type="submit"]:hover::after { left: 130%; transition: left .7s; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .fx-in { animation: fx-in .7s cubic-bezier(.2, .7, .2, 1) both; animation-delay: var(--d, 0s); }
+  .fx-blob-1 { animation: fx-drift 14s ease-in-out infinite alternate; }
+  .fx-blob-2 { animation: fx-drift 18s ease-in-out -6s infinite alternate-reverse; }
+  .fx-blob-3 { animation: fx-drift 22s ease-in-out -3s infinite alternate; }
+  .adm-login-brand .adm-login-grid { animation: fx-grid 6s linear infinite; }
+  .fx-logo { animation: fx-float 4s ease-in-out infinite; }
+  .fx-shine-text { animation: fx-slide 6s linear infinite; }
+  .fx-card::before { animation: fx-spin 5s linear infinite; }
+}
+@keyframes fx-in { from { opacity: 0; transform: translateY(22px); filter: blur(6px); } }
+@keyframes fx-drift { to { transform: translate(90px, 70px) scale(1.25); } }
+@keyframes fx-grid { to { background-position: 44px 44px; } }
+@keyframes fx-float { 50% { transform: translateY(-6px); } }
+@keyframes fx-slide { to { background-position: -250% 0; } }
+@keyframes fx-spin { to { rotate: 360deg; } }
