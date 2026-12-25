@@ -41,3 +41,17 @@ export async function verifyAdminPassword(email: string, password: string): Prom
   if (!res.ok) console.warn("Firebase Auth:", (await res.json().catch(() => null))?.error?.message ?? res.status);
   return res.ok;
 }
+
+/** Đổi mật khẩu tài khoản quản trị: xác thực mật khẩu hiện tại rồi cập nhật trên Firebase Authentication. */
+export async function changePassword(email: string, current: string, next: string): Promise<"ok" | "sai" | "loi"> {
+  const host = process.env.FIREBASE_AUTH_EMULATOR_HOST;
+  const base = host ? `http://${host}/identitytoolkit.googleapis.com` : "https://identitytoolkit.googleapis.com";
+  const call = (method: string, body: object) =>
+    fetch(`${base}/v1/accounts:${method}?key=${process.env.FIREBASE_WEB_API_KEY}`, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body), cache: "no-store",
+    });
+  const signIn = await call("signInWithPassword", { email, password: current, returnSecureToken: true });
+  if (!signIn.ok) return "sai";
+  const { idToken } = await signIn.json();
+  return (await call("update", { idToken, password: next, returnSecureToken: false })).ok ? "ok" : "loi";
+}

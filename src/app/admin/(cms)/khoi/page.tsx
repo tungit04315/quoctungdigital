@@ -21,15 +21,23 @@ export default async function BlockList() {
   return (
     <div className="space-y-4">
       <PageTitle title="Khối & nội dung" desc="Số thứ tự nhỏ đứng trước. Bỏ chọn để ẩn khối khỏi trang chủ." />
-      <form action={setBlockLayout} className="card space-y-2 p-4" key={JSON.stringify(rows)}>
-        {rows.map((r) => (
-          <div key={r.n} className="flex flex-wrap items-center gap-3 border-b border-line pb-2">
-            <input type="number" name={`order_${r.n}`} defaultValue={r.order} className="input !w-24" aria-label={`Thứ tự ${BLOCKS[r.n]}`} />
-            <label className="flex flex-1 items-center gap-2 text-sm font-semibold"><input type="checkbox" name={`show_${r.n}`} defaultChecked={r.show} /> {BLOCKS[r.n]}</label>
-            <Link href={`/admin/khoi/${r.n}`} className="btn btn-outline !min-h-9 !px-3">Sửa nội dung</Link>
-          </div>
-        ))}
-        <button type="submit" className="btn btn-primary">Lưu thứ tự và ẩn/hiện</button>
+      <form action={setBlockLayout} key={JSON.stringify(rows)} className="space-y-4">
+        <div className="card flex flex-wrap items-center gap-2 p-3"><button type="submit" className="btn btn-primary">Lưu thứ tự và ẩn/hiện</button></div>
+        <div className="card overflow-x-auto">
+          <table className="w-full min-w-[520px] text-left text-sm">
+            <thead className="border-b border-line bg-surface text-xs uppercase text-muted"><tr><th className="w-28 p-3">STT</th><th className="p-3">Khối</th><th className="p-3 text-center">Hiển thị</th><th className="p-3 text-right">Thao tác</th></tr></thead>
+            <tbody className="divide-y divide-line">
+              {rows.map((r) => (
+                <tr key={r.n}>
+                  <td className="p-3"><input type="number" name={`order_${r.n}`} defaultValue={r.order} className="input !min-h-9 !w-20 !px-2 text-center" aria-label={`Thứ tự ${BLOCKS[r.n]}`} /></td>
+                  <td className="p-3 font-semibold">{BLOCKS[r.n]}</td>
+                  <td className="p-3 text-center"><input type="checkbox" name={`show_${r.n}`} defaultChecked={r.show} className="h-4 w-4" aria-label={`Hiển thị ${BLOCKS[r.n]}`} /></td>
+                  <td className="p-3 text-right"><Link href={`/admin/khoi/${r.n}`} className="btn btn-outline !min-h-9 !px-3">Sửa nội dung</Link></td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </form>
       <div className="card flex flex-wrap gap-3 p-4">
         {FIXED_BLOCKS.map((n) => <Link key={n} href={`/admin/khoi/${n}`} className="btn btn-outline">Sửa {BLOCKS[n].toLowerCase()}</Link>)}

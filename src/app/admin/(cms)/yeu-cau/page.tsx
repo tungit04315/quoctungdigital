@@ -9,14 +9,19 @@ import { deleteLead, setLeadStatus } from "../actions";
 export const metadata: Metadata = { title: "Yêu cầu tư vấn" };
 interface Lead { name: string; phone: string; message: string; status: string; createdAt: string }
 
-export default async function Leads() {
+export default async function Leads({ searchParams }: { searchParams: Promise<{ q?: string }> }) {
   await requireAdmin();
   if (!firebaseEnabled()) return <NotConfigured />;
   const snap = await db().collection("contacts").orderBy("createdAt", "desc").limit(200).get();
-  const rows = snap.docs.map((d) => ({ ...(d.data() as Lead), id: d.id }));
+  const q = ((await searchParams).q ?? "").trim().toLowerCase().slice(0, 60);
+  const rows = snap.docs.map((d) => ({ ...(d.data() as Lead), id: d.id })).filter((r) => `${r.name} ${r.phone}`.toLowerCase().includes(q));
   return (
     <div className="space-y-4">
       <PageTitle title="Yêu cầu tư vấn" desc="200 yêu cầu mới nhất từ form trên website." />
+      <form method="get" className="card flex gap-2 p-3">
+        <input name="q" className="input" defaultValue={q} placeholder="Tên khách hoặc số điện thoại" aria-label="Tìm yêu cầu" />
+        <button type="submit" className="btn btn-dark">Tìm</button>
+      </form>
       {rows.length === 0 ? <div className="card p-8 text-center text-muted">Chưa có yêu cầu nào.</div> : (
         <ul className="space-y-3">
           {rows.map((c) => (

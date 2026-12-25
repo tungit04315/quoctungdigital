@@ -3,6 +3,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getContent } from "@/lib/cms/content";
+import SiteExtras from "@/components/SiteExtras";
+import { looksLikeHtml, sanitizeHtml } from "@/lib/html";
 import { SITE } from "@/lib/config";
 
 const TYPES: Record<string, { list: string; label: string }> = {
@@ -22,7 +24,8 @@ async function load({ params }: Props) {
 export async function generateMetadata(props: Props): Promise<Metadata> {
   const { item } = await load(props);
   const image = String(item.image || "");
-  return { title: String(item.title), description: String(item.desc || ""), alternates: { canonical: null }, ...(image ? { openGraph: { title: String(item.title), images: [image] } } : {}) };
+  const title = String(item.seoTitle || item.title);
+  return { title, description: String(item.seoDesc || item.desc || ""), alternates: { canonical: null }, ...(image ? { openGraph: { title, images: [image] } } : {}) };
 }
 
 export default async function Detail(props: Props) {
@@ -35,9 +38,14 @@ export default async function Detail(props: Props) {
       <h1 className="mt-1 text-3xl font-extrabold text-navy">{String(item.title)}</h1>
       {item.desc ? <p className="mt-3 text-lg text-muted">{String(item.desc)}</p> : null}
       {item.image ? <img src={String(item.image)} alt={String(item.title)} className="mt-6 w-full rounded-2xl" /> : null}
-      <div className="mt-6 space-y-4 leading-relaxed">
-        {String(item.body || "").split(/\n\s*\n/).filter((p) => p.trim()).map((p, i) => <p key={i} className="whitespace-pre-line">{p.trim()}</p>)}
-      </div>
+      {looksLikeHtml(String(item.body || "")) ? (
+        <div className="rte-content mt-6" dangerouslySetInnerHTML={{ __html: sanitizeHtml(String(item.body)) }} />
+      ) : (
+        <div className="mt-6 space-y-4 leading-relaxed">
+          {String(item.body || "").split(/\n\s*\n/).filter((p) => p.trim()).map((p, i) => <p key={i} className="whitespace-pre-line">{p.trim()}</p>)}
+        </div>
+      )}
+      <SiteExtras />
       <div className="mt-10 flex flex-wrap gap-3">
         <a className="btn btn-primary" href={`tel:${phone}`}>Gọi tư vấn</a>
         <Link className="btn btn-outline" href="/#hm-contact">Gửi yêu cầu</Link>

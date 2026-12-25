@@ -1,0 +1,93 @@
+/* CSS riêng của hộp thoại quản trị (thuộc tính ảnh, kho ảnh). Được import trực tiếp từ ModalShell.tsx nên không phụ thuộc globals.css. */
+/* ===== Hộp thoại quản trị: thuộc tính ảnh, kho ảnh ===== */
+.mdl-backdrop { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgb(15 23 42 / .55); }
+.mdl-l1 { z-index: 90; } .mdl-l2 { z-index: 95; }
+.mdl { display: flex; flex-direction: column; width: 100%; max-height: min(92vh, 760px); border: 1px solid var(--line); border-radius: .75rem; background: var(--adm-raised, #fff); color: var(--ink); box-shadow: 0 24px 60px rgb(15 23 42 / .35); outline: none; }
+.mdl-head { display: flex; align-items: center; justify-content: space-between; padding: .75rem 1rem; border-bottom: 1px solid var(--line); }
+.mdl-head h2 { font-size: 1rem; font-weight: 700; }
+.mdl-x { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 32px; border-radius: .4rem; color: var(--muted); }
+.mdl-x:hover { background: var(--adm-hover); color: var(--ink); }
+.mdl-body { flex: 1; min-height: 0; overflow-y: auto; padding: 1rem; }
+.mdl-foot { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; padding: .7rem 1rem; border-top: 1px solid var(--line); font-size: .85rem; }
+.mdl-spacer { flex: 1; }
+
+.imgd-tabs { display: flex; gap: 2px; margin: -.25rem 0 1rem; border-bottom: 1px solid var(--line); }
+.imgd-tabs button { padding: .5rem .9rem; border: 1px solid transparent; border-bottom: 0; border-radius: .5rem .5rem 0 0; font-size: .9rem; color: var(--muted); }
+.imgd-tabs button:hover { color: var(--ink); }
+.imgd-tabs button.is-on { margin-bottom: -1px; border-color: var(--line); background: var(--adm-raised, #fff); color: var(--ink); font-weight: 600; }
+.imgd-pane .label { margin-top: .75rem; }
+.imgd-pane .label:first-child { margin-top: 0; }
+.imgd-row { display: flex; gap: .5rem; }
+.imgd-row .input { flex: 1; min-width: 0; }
+.imgd-row .btn { white-space: nowrap; }
+.imgd-preview { display: flex; justify-content: center; margin-top: .6rem; padding: .5rem; border: 1px dashed var(--line); border-radius: .5rem; background: var(--adm-hover); }
+.imgd-preview img { max-width: 100%; max-height: 140px; object-fit: contain; border-radius: .25rem; }
+.imgd-hint { margin-top: .3rem; font-size: .8rem; color: var(--muted); }
+.imgd-size { display: grid; grid-template-columns: 1fr 1fr auto auto; align-items: end; gap: .5rem; margin-top: .75rem; }
+.imgd-size .label { margin-top: 0; }
+.imgd-ico { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 38px; border: 1px solid var(--line); border-radius: .5rem; color: var(--muted); }
+.imgd-ico:hover:not([disabled]) { border-color: var(--brand); color: var(--brand); }
+.imgd-ico.is-on { background: color-mix(in srgb, var(--brand) 14%, transparent); border-color: var(--brand); color: var(--brand); }
+.imgd-ico[disabled] { opacity: .45; cursor: not-allowed; }
+.imgd-pos { display: flex; flex-wrap: wrap; gap: .35rem 1rem; margin-top: .75rem; padding: 0; border: 0; }
+.imgd-pos legend { width: 100%; padding: 0; }
+.imgd-pos label, .imgd-check { display: inline-flex; align-items: center; gap: .35rem; font-size: .9rem; cursor: pointer; }
+.imgd-check { margin-top: .75rem; }
+.imgd-error { margin-top: .75rem; font-size: .85rem; font-weight: 500; color: var(--danger); }
+
+.mb-tools { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.mb-filter { margin-left: auto; width: min(240px, 100%); }
+.mb-newfolder { display: flex; gap: .5rem; max-width: 420px; margin-top: .6rem; }
+.mb-newfolder .input { flex: 1; }
+.mb-msg { margin-top: .6rem; font-size: .85rem; color: var(--muted); }
+.mb-msg.is-error { color: var(--danger); font-weight: 500; }
+.mb-layout { display: grid; grid-template-columns: 200px 1fr; gap: 1rem; margin-top: .85rem; min-height: 320px; }
+.mb-folders { display: flex; flex-direction: column; gap: 2px; padding-right: .75rem; border-right: 1px solid var(--line); max-height: 52vh; overflow-y: auto; }
+.mb-folder { display: flex; justify-content: space-between; gap: .5rem; padding: .5rem .65rem; border-radius: .5rem; font-size: .9rem; text-align: left; }
+.mb-folder small { color: var(--muted); }
+.mb-folder:hover { background: var(--adm-hover); }
+.mb-folder.is-active { background: color-mix(in srgb, var(--brand) 14%, transparent); color: var(--brand); font-weight: 600; }
+.mb-main { min-width: 0; }
+.mb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(130px, 1fr)); gap: .6rem; max-height: 48vh; overflow-y: auto; padding: 2px; transition: opacity .15s; }
+.mb-grid.is-loading { opacity: .5; }
+.mb-card { display: flex; flex-direction: column; gap: 2px; width: 100%; padding: .4rem; border: 1px solid var(--line); border-radius: .6rem; text-align: left; background: var(--adm-raised, #fff); }
+.mb-card:hover { border-color: var(--brand); }
+.mb-card.is-selected { border-color: var(--brand); box-shadow: 0 0 0 2px color-mix(in srgb, var(--brand) 40%, transparent); }
+.mb-thumb { display: flex; align-items: center; justify-content: center; aspect-ratio: 4 / 3; overflow: hidden; border-radius: .4rem; background: var(--adm-hover); }
+.mb-thumb img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.mb-name { margin-top: .25rem; font-size: .8rem; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mb-meta { font-size: .72rem; color: var(--muted); }
+.mb-empty { padding: 2rem 1rem; text-align: center; font-size: .9rem; color: var(--muted); }
+.mb-empty.is-error { color: var(--danger); }
+.mb-pager { display: flex; align-items: center; justify-content: center; gap: .75rem; margin-top: .75rem; font-size: .85rem; }
+.mb-selected { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; margin-top: .75rem; padding: .55rem .75rem; border: 1px solid var(--line); border-radius: .6rem; background: var(--adm-hover); font-size: .85rem; }
+.mb-selname { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mb-confirm { display: inline-flex; align-items: center; gap: .5rem; }
+.mb-danger { background: var(--danger); color: #fff; }
+.mb-danger:hover:not([disabled]) { filter: brightness(.92); }
+.mb-count { color: var(--muted); }
+.mb-warn { color: var(--danger); font-weight: 600; }
+@media (max-width: 640px) {
+  .mb-layout { grid-template-columns: 1fr; }
+  .mb-folders { flex-direction: row; flex-wrap: wrap; max-height: none; padding: 0 0 .6rem; border-right: 0; border-bottom: 1px solid var(--line); }
+  .imgd-size { grid-template-columns: 1fr 1fr; }
+}
+
+/* ===== Hộp thoại của trình soạn thảo: tìm/thay thế, mẫu, ký tự, xem trước, trợ giúp ===== */
+.mdl-backdrop.is-light { background: rgb(15 23 42 / .12); }
+.rtd-text { font-size: .95rem; line-height: 1.55; }
+.rtd-preview { padding: .25rem 0; }
+.rtd-templates { display: grid; gap: .5rem; margin-bottom: .9rem; }
+.rtd-templates button { display: flex; flex-direction: column; gap: .15rem; width: 100%; padding: .65rem .8rem; border: 1px solid var(--line); border-radius: .6rem; text-align: left; }
+.rtd-templates button:hover { border-color: var(--brand); background: var(--adm-hover); }
+.rtd-templates span { font-size: .82rem; color: var(--muted); }
+.rtd-chars { display: grid; grid-template-columns: repeat(auto-fill, minmax(42px, 1fr)); gap: 4px; max-height: 46vh; overflow-y: auto; }
+.rtd-chars button { height: 42px; border: 1px solid var(--line); border-radius: .4rem; font-size: 1.25rem; line-height: 1; }
+.rtd-chars button:hover { border-color: var(--brand); background: var(--adm-hover); }
+.rtd-keys { width: 100%; border-collapse: collapse; font-size: .9rem; }
+.rtd-keys th { width: 48%; padding: .35rem .75rem .35rem 0; font-weight: 600; text-align: left; vertical-align: top; }
+.rtd-keys td { padding: .35rem 0; color: var(--muted); }
+.rtd-opts { display: flex; flex-wrap: wrap; gap: .1rem 1.25rem; }
+.rtd-actions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+::highlight(rte-find) { background-color: #fde68a; color: #111; }
+::highlight(rte-find-cur) { background-color: #fb923c; color: #111; }

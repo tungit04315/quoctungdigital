@@ -1,24 +1,28 @@
+/* eslint-disable @next/next/no-img-element -- ảnh tải lên cục bộ (/uploads), kích thước do quản trị chọn */
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { useCallback, useEffect, useRef, useState, useSyncExternalStore } from "react";
+import { usePathname, useRouter } from "next/navigation";
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type FormEvent } from "react";
 import { Icon, type IconName } from "./Icon";
-import { BLOCKS, COLLECTIONS } from "@/lib/cms/schema";
 import { adminLogout } from "@/app/admin/actions";
+import { clearCache } from "@/app/admin/(cms)/actions";
+import { BLOCKS, COLLECTIONS, SETTING_GROUPS } from "@/lib/cms/schema";
 
-export interface NavItem { href: string; label: string; icon: IconName; badge?: number }
+export interface NavChild { href: string; label: string }
+export interface NavItem { href: string; label: string; icon: IconName; badge?: number; children?: NavChild[] }
 export interface NavGroup { title: string; items: NavItem[] }
 interface Props {
   brand: string;
-  user: { name: string; email: string };
+  user: { name: string; email: string; avatar?: string };
   groups: NavGroup[];
   newContacts: number;
   children: React.ReactNode;
 }
 
 const CRUMBS: Record<string, string> = {
-  khoi: "Khối & nội dung", "cau-hinh": "Cấu hình chung", "yeu-cau": "Yêu cầu tư vấn",
+  khoi: "Khối & nội dung", "yeu-cau": "Yêu cầu tư vấn", "tai-khoan": "Tài khoản của tôi", seo: "SEO các trang", moi: "Thêm mới",
+  ...Object.fromEntries(Object.entries(SETTING_GROUPS).map(([k, g]) => [k, g.title])),
   ...Object.fromEntries(Object.entries(COLLECTIONS).map(([k, c]) => [k, c.label])),
 };
 
@@ -46,11 +50,14 @@ function useClickAway(open: boolean, close: () => void) {
 
 export function AdminShell({ brand, user, groups, newContacts, children }: Props) {
   const pathname = usePathname();
+  const router = useRouter();
   const [drawer, setDrawer] = useState(false);
   const [menu, setMenu] = useState(false);
   const [bell, setBell] = useState(false);
   const collapsed = useSyncExternalStore(subscribePref, readCollapsed, () => false);
   const theme = useSyncExternalStore(subscribePref, readTheme, () => "light" as const);
+  // Nhóm menu con (Sản phẩm → Danh mục cấp 1/2/3…): người dùng bấm để mở/đóng; nhóm đang xem tự mở.
+  const [openSub, setOpenSub] = useState<Record<string, boolean>>({});
   const closeMenu = useCallback(() => setMenu(false), []);
   const closeBell = useCallback(() => setBell(false), []);
   const menuRef = useClickAway(menu, closeMenu);
@@ -89,8 +96,17 @@ export function AdminShell({ brand, user, groups, newContacts, children }: Props
 
   // Breadcrumb từ URL
   const segs = pathname.split("/").filter(Boolean).slice(1);
-  const crumbs = [{ href: "/admin", label: "Tổng quan" }, ...segs.map((s, i) => ({ href: "/admin/" + segs.slice(0, i + 1).join("/"), label: (segs[i - 1] === "khoi" ? BLOCKS[s] : CRUMBS[s]) ?? s }))];
+  const crumbs = [{ href: "/admin", label: "Tổng quan" }, ...segs.map((s, i) => ({
+    href: "/admin/" + segs.slice(0, i + 1).join("/"),
+    label: (segs[i - 1] === "khoi" ? BLOCKS[s] : CRUMBS[s]) ?? (Object.hasOwn(COLLECTIONS, segs[i - 1] ?? "") ? "Sửa" : s),
+  }))];
 
+  // Ô tìm kiếm trên đầu trang: tìm yêu cầu tư vấn theo tên hoặc số điện thoại.
+  const onSearch = (e: FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+    const q = String(new FormData(e.currentTarget).get("q") ?? "").trim();
+    router.push(q ? `/admin/yeu-cau?q=${encodeURIComponent(q)}` : "/admin/yeu-cau");
+  };
   const initials = user.name.trim().split(/\s+/).slice(-2).map((w) => w[0]?.toUpperCase()).join("") || "A";
 
   return (
@@ -113,6 +129,29 @@ export function AdminShell({ brand, user, groups, newContacts, children }: Props
               <p className="adm-group-title">{g.title}</p>
               <ul className="space-y-0.5">
                 {g.items.map((n) => {
+                  if (n.children?.length) {
+                    const childActive = n.children.some((c) => isActive(c.href));
+                    const open = openSub[n.href] ?? childActive;
+                    return (
+                      <li key={n.href}>
+                        <button type="button" className="adm-nav-item adm-tip w-full text-left" data-tip={n.label} data-group-active={childActive ? "true" : undefined} aria-expanded={open} aria-controls={`sub-${n.href}`}
+                          onClick={() => (collapsed ? router.push(n.children![0].href) : setOpenSub((m) => ({ ...m, [n.href]: !open })))}>
+                          <Icon name={n.icon} size={19} />
+                          <span className="adm-label flex-1 truncate">{n.label}</span>
+                          <Icon name="chevron" size={16} className={`adm-label adm-chev ${open ? "rotate-180" : ""}`} />
+                        </button>
+                        {open && (
+                          <ul id={`sub-${n.href}`} className="adm-sub">
+                            {n.children.map((c) => (
+                              <li key={c.href}>
+                                <Link href={c.href} className="adm-sub-item" aria-current={isActive(c.href) ? "page" : undefined}><span className="adm-sub-dot" aria-hidden="true" />{c.label}</Link>
+                              </li>
+                            ))}
+                          </ul>
+                        )}
+                      </li>
+                    );
+                  }
                   const active = isActive(n.href);
                   return (
                     <li key={n.href}>
@@ -142,6 +181,10 @@ export function AdminShell({ brand, user, groups, newContacts, children }: Props
         <header className="adm-header">
           <div className="flex h-16 items-center gap-2 px-4 sm:px-6">
             <button type="button" className="adm-iconbtn lg:hidden" onClick={() => setDrawer(true)} aria-label="Mở menu" aria-expanded={drawer}><Icon name="menu" /></button>
+            <form onSubmit={onSearch} role="search" className="relative hidden max-w-md flex-1 md:block">
+              <Icon name="search" size={17} className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-muted" />
+              <input name="q" className="input !pl-9" placeholder="Tìm yêu cầu tư vấn: tên khách, SĐT…" aria-label="Tìm yêu cầu tư vấn" maxLength={60} />
+            </form>
             <div className="ml-auto flex items-center gap-1">
               <button type="button" className="adm-iconbtn" onClick={toggleTheme} aria-label={theme === "dark" ? "Chuyển sang giao diện sáng" : "Chuyển sang giao diện tối"}>
                 <Icon name={theme === "dark" ? "sun" : "moon"} />
@@ -161,7 +204,7 @@ export function AdminShell({ brand, user, groups, newContacts, children }: Props
 
               <div className="relative" ref={menuRef}>
                 <button type="button" onClick={() => { setMenu((v) => !v); setBell(false); }} className="flex min-h-10 items-center gap-2 rounded-xl py-1 pl-1 pr-2 hover:bg-[var(--adm-hover)]" aria-expanded={menu} aria-haspopup="menu" aria-label="Menu tài khoản">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-xs font-bold" style={{ color: "#fff" }}>{initials}</span>
+                  {user.avatar ? <img src={user.avatar} alt="" className="h-8 w-8 rounded-full object-cover" /> : <span className="flex h-8 w-8 items-center justify-center rounded-full bg-brand text-xs font-bold" style={{ color: "#fff" }}>{initials}</span>}
                   <span className="hidden text-left leading-tight sm:block"><span className="block max-w-[140px] truncate text-sm font-semibold">{user.name}</span><span className="block text-[11px] text-muted">Quản trị viên</span></span>
                   <Icon name="chevron" size={16} className="hidden text-muted sm:block" />
                 </button>
@@ -169,6 +212,14 @@ export function AdminShell({ brand, user, groups, newContacts, children }: Props
                   <div className="adm-menu" role="menu">
                     <div className="border-b border-line px-3 py-2"><p className="truncate text-sm font-bold">{user.name}</p><p className="truncate text-xs text-muted">{user.email}</p></div>
                     <div className="pt-1">
+                      <Link href="/admin/tai-khoan" role="menuitem"><Icon name="user" size={17} />Thông tin tài khoản</Link>
+                      <Link href="/admin/hotline" role="menuitem"><Icon name="call" size={17} />Cấu hình điện thoại</Link>
+                      <Link href="/admin/mang-xa-hoi" role="menuitem"><Icon name="share" size={17} />Cấu hình mạng xã hội</Link>
+                      <Link href="/admin/popup" role="menuitem"><Icon name="window" size={17} />Cấu hình popup</Link>
+                      <Link href="/admin/cau-hinh" role="menuitem"><Icon name="settings" size={17} />Cấu hình chung</Link>
+                      <form action={clearCache} onSubmit={() => setMenu(false)}><button type="submit" role="menuitem"><Icon name="broom" size={17} />Xóa files cache</button></form>
+                      <Link href="/admin/tai-khoan?tab=lich-su" role="menuitem"><Icon name="history" size={17} />Lịch sử truy cập</Link>
+                      <Link href="/admin/tai-khoan?tab=doi-mat-khau" role="menuitem"><Icon name="key" size={17} />Đổi mật khẩu</Link>
                       <a href="/" target="_blank" rel="noopener" role="menuitem"><Icon name="external" size={17} />Xem website</a>
                     </div>
                     <form action={adminLogout} className="mt-1 border-t border-line pt-1">
