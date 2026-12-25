@@ -56,3 +56,20 @@
 @keyframes fx-float { 50% { transform: translateY(-6px); } }
 @keyframes fx-slide { to { background-position: -250% 0; } }
 @keyframes fx-spin { to { rotate: 360deg; } }
+
+/* Ba dòng tính năng tự sáng lần lượt; đưa chuột vào thì dừng, chỉ sáng dòng đang trỏ. */
+@media (prefers-reduced-motion: no-preference) {
+  li:nth-child(1) > .fx-feature { --at: 1.2s; }
+  li:nth-child(2) > .fx-feature { --at: 3.2s; }
+  li:nth-child(3) > .fx-feature { --at: 5.2s; }
+  ul:not(:hover) .fx-feature { animation: fx-auto 6s var(--at) infinite; }
+  ul:not(:hover) .fx-feature > span { animation: fx-auto-icon 6s var(--at) infinite; }
+}
+@keyframes fx-auto {
+  5%, 30% { transform: translateX(8px); background: rgb(255 255 255 / .06); border-color: rgb(125 211 252 / .25); }
+  36%, 100% { transform: none; background: transparent; border-color: transparent; }
+}
+@keyframes fx-auto-icon {
+  5%, 30% { background: #2563eb; color: #fff; transform: rotate(-8deg) scale(1.08); }
+  36% { transform: none; }
+}
