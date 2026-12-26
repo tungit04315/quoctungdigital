@@ -1,9 +1,12 @@
-import Home from "@/components/home/Home";
+import ContactPopup from "@/components/home/ContactPopup";
+import Home, { renderBlock } from "@/components/home/Home";
 import HeroFx from "@/components/home/HeroFx";
 import HomeScripts from "@/components/home/HomeScripts";
 import "@/components/home/fx.css";
 import SiteExtras from "@/components/SiteExtras";
 import { getContent } from "@/lib/cms/content";
+import { findAll, textOf } from "@/lib/cms/tree";
+import { SITE } from "@/lib/config";
 
 const NOTES: Record<string, string> = {
   ok: "Đã gửi yêu cầu. Chúng tôi sẽ liên hệ lại với bạn.",
@@ -14,6 +17,8 @@ const NOTES: Record<string, string> = {
 export default async function HomePage({ searchParams }: { searchParams: Promise<{ gui?: string }> }) {
   const [{ gui }, content] = await Promise.all([searchParams, getContent()]);
   const c = content.settings;
+  // Dùng đúng danh sách dịch vụ của form liên hệ cuối trang.
+  const services = findAll(renderBlock("contact", content), (e) => e.type === "option" && e.props.value !== "0").map((e) => textOf(e).trim());
   return (
     <>
       <link rel="stylesheet" href="/home/home.css" precedence="default" />
@@ -25,6 +30,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
       )}
       <HomeScripts />
       <HeroFx />
+      <ContactPopup services={services} phone={c.phone || SITE.phone} zalo={c.zalo || SITE.zalo} />
       <SiteExtras popup={c.popupOn && (c.popupImage || c.popupTitle) ? { image: c.popupImage || "", title: c.popupTitle || "", link: /^https:\/\//i.test(c.popupLink || "") ? c.popupLink : "" } : undefined} />
     </>
   );
