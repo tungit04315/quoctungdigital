@@ -1,10 +1,14 @@
 import { clientKey, rateLimit } from "@/lib/auth";
 import { firebaseEnabled, db } from "@/lib/cms/firebase";
 
-const back = (state: "ok" | "loi" | "cho") =>
-  new Response(null, { status: 303, headers: { Location: `/?gui=${state}#hm-contact` } });
+type State = "ok" | "loi" | "cho";
 
 export async function POST(req: Request) {
+  // Popup gửi bằng fetch thì trả JSON; form thường thì chuyển hướng về trang chủ.
+  const back = (state: State) =>
+    req.headers.get("accept")?.includes("application/json")
+      ? Response.json({ state })
+      : new Response(null, { status: 303, headers: { Location: `/?gui=${state}#hm-contact` } });
   // Chặn gửi form từ website khác.
   if (req.headers.get("sec-fetch-site") === "cross-site") return new Response(null, { status: 403 });
   const form = await req.formData().catch(() => null);
