@@ -2,7 +2,7 @@ import { Fragment, type ReactNode } from "react";
 import { SITE } from "@/lib/config";
 import { BINDINGS } from "@/lib/cms/lists";
 import { FIXED_BLOCKS, type Content } from "@/lib/cms/schema";
-import { edit, findAll, rewrite, textOf } from "@/lib/cms/tree";
+import { edit, findAll, has, rewrite, textOf } from "@/lib/cms/tree";
 import { SECTIONS } from "./blocks";
 
 /** Thông tin trong "Cấu hình chung" thay cho giá trị mặc định ở mọi khối. */
@@ -36,6 +36,8 @@ export function renderBlock(name: string, content: Content): ReactNode {
   if (logo) tree = edit(tree, (e) => e.type === "img" && /logo/i.test(`${e.props.className ?? ""} ${e.props.alt ?? ""}`), (e) => <img {...e.props} key={e.key} src={logo} />);
   const { video } = content.settings;
   if (video) tree = edit(tree, (e) => e.type === "video", (e) => <video {...e.props} key={e.key} data-src={video} data-src-mobile={video} />);
+  // Tắt Trợ lý AI trong "Cấu hình chung": bỏ nút trên banner và trên thanh nổi. Chưa lưu lần nào thì mặc định là bật.
+  if ((content.settings.aiOn as unknown) === false) tree = edit(tree, (e) => has(e, "hm-btn--ai") || has(e, "hm-dock__item--ai"), () => null);
   return social(tree, content.settings);
 }
 

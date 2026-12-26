@@ -56,7 +56,8 @@ export interface SettingGroup { title: string; desc: string; fields: Field[] }
 /** Mỗi nhóm là một trang cấu hình riêng; tất cả lưu chung trong config/settings. */
 export const SETTING_GROUPS: Record<string, SettingGroup> = {
   "cau-hinh": { title: "Cấu hình chung", desc: "Thông tin liên hệ, video giới thiệu và mã xác minh. Để trống sẽ dùng giá trị mặc định.", fields: [
-    text("email", "Email"), text("address", "Địa chỉ"), text("video", "Video giới thiệu (liên kết tệp .mp4)"), text("gsc", "Mã xác minh Google Search Console")] },
+    text("email", "Email"), text("address", "Địa chỉ"), text("video", "Video giới thiệu (liên kết tệp .mp4)"), text("gsc", "Mã xác minh Google Search Console"),
+    { name: "aiOn", label: "Hiện nút Trợ lý AI trên trang chủ", type: "bool" }] },
   "giao-dien": { title: "Logo & Favicon", desc: "Ảnh thương hiệu dùng trên toàn website.", fields: [
     { name: "logo", label: "Logo", type: "image" }, { name: "favicon", label: "Favicon", type: "image" }] },
   hotline: { title: "Cấu hình điện thoại", desc: "Số dùng cho nút gọi và hiển thị trên website.", fields: [text("phone", "Số điện thoại"), text("phoneDisplay", "Số điện thoại hiển thị")] },

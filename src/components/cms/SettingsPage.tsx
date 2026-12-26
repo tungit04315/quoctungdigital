@@ -6,7 +6,7 @@ import { SITE } from "@/lib/config";
 import { NotConfigured } from "./NotConfigured";
 import { SettingsForm } from "./SettingsForm";
 
-const DEFAULTS: Record<string, string> = { phone: SITE.phone, phoneDisplay: SITE.phoneDisplay, email: SITE.email, address: SITE.address, zalo: SITE.zalo };
+const DEFAULTS: Record<string, string> = { phone: SITE.phone, phoneDisplay: SITE.phoneDisplay, email: SITE.email, address: SITE.address, zalo: SITE.zalo, aiOn: "1" };
 
 export const settingsMetadata = (group: string) => ({ title: SETTING_GROUPS[group].title });
 
