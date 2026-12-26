@@ -1,5 +1,7 @@
 import Home from "@/components/home/Home";
+import HeroFx from "@/components/home/HeroFx";
 import HomeScripts from "@/components/home/HomeScripts";
+import "@/components/home/fx.css";
 import SiteExtras from "@/components/SiteExtras";
 import { getContent } from "@/lib/cms/content";
 
@@ -22,6 +24,7 @@ export default async function HomePage({ searchParams }: { searchParams: Promise
         </p>
       )}
       <HomeScripts />
+      <HeroFx />
       <SiteExtras popup={c.popupOn && (c.popupImage || c.popupTitle) ? { image: c.popupImage || "", title: c.popupTitle || "", link: /^https:\/\//i.test(c.popupLink || "") ? c.popupLink : "" } : undefined} />
     </>
   );

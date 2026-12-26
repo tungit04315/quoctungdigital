@@ -3,6 +3,8 @@ export default function HeroSection() {
       <section className="hm-hero" id="hm-hero" data-hm-dot="Mở đầu">
         <div className="hm-hero__stage" aria-hidden="true">
           <div className="hm-hero__grid" />
+          <div className="qt-halo" />
+          <div className="qt-glow" />
           {" "}
           <div className="hm-hero__halo" />
           {" "}
@@ -25,6 +27,9 @@ export default function HeroSection() {
           </div>
         </div>
         {" "}
+        <svg className="qt-line" viewBox="0 0 300 24" preserveAspectRatio="none" aria-hidden="true">
+          <path pathLength="1" d="M4 17C70 6 190 3 296 11" />
+        </svg>
         <div className="hm-hero__content hm-wrap">
           <div className="hm-hero__left">
             <span className="hm-eyebrow" data-hm-in="">

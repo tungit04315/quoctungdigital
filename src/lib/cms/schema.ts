@@ -45,7 +45,7 @@ export const COLLECTIONS: Record<string, Collection> = {
 
 /** Khối trên trang chủ: sửa chữ, ảnh và ẩn/hiện, sắp xếp. */
 export const BLOCKS: Record<string, string> = {
-  hero: "Banner đầu trang", say: "Lời giới thiệu", intro: "Về chúng tôi và số liệu", globe: "Đối tác toàn cầu", showcase: "Hoạt động nổi bật",
+  hero: "Banner đầu trang", wall: "Dải dự án 3D", say: "Lời giới thiệu", intro: "Về chúng tôi và số liệu", globe: "Đối tác toàn cầu", showcase: "Hoạt động nổi bật",
   services: "Dịch vụ", reel: "Video giới thiệu", why: "Lý do chọn", projects: "Dự án", ticker: "Chữ chạy", customers: "Khách hàng",
   packages: "Bảng giá", process: "Quy trình", app: "Phần mềm quản lý", feedback: "Đánh giá", partners: "Đối tác", news: "Tin tức",
   epic: "Khẩu hiệu cuối trang", contact: "Liên hệ", footer: "Chân trang", header: "Đầu trang", overlays: "Thanh nút nổi",

@@ -1,5 +1,6 @@
 // Ghép dữ liệu CMS vào giao diện: phần tử có sẵn trong khối được dùng làm khuôn cho từng bản ghi.
 import { cloneElement, isValidElement, type ReactNode } from "react";
+import { wallRows } from "@/components/home/WallSection";
 import type { Row } from "./schema";
 import { byClass, edit, findAll, has, replaceItems, withChildren, type El } from "./tree";
 
@@ -36,6 +37,9 @@ const projects = (tree: ReactNode, rows: Row[]) =>
     n = setImg(setText(n, "hm-proj__desc", s(r, "desc")), s(r, "image"), s(r, "title"));
     return link(n, `/du-an/${r.id}`, s(r, "title"));
   });
+
+const wall = (tree: ReactNode, rows: Row[]) =>
+  replaceItems(tree, (e) => has(e, "qt-wall__row"), () => wallRows(rows.map((r) => ({ title: s(r, "title"), image: s(r, "image"), href: `/du-an/${r.id}` }))));
 
 const showcase = (tree: ReactNode, rows: Row[]) =>
   repeat(tree, "hm-shot", rows, (tpl, r) => setImg(setText(tpl, "hm-shot__name", s(r, "name")), s(r, "image"), s(r, "name")));
@@ -168,6 +172,7 @@ export const BINDINGS: Record<string, { list: string; bind: (tree: ReactNode, ro
   header: [{ list: "menu", bind: menu }],
   services: [{ list: "services", bind: stack }],
   projects: [{ list: "projects", bind: projects }],
+  wall: [{ list: "projects", bind: wall }],
   showcase: [{ list: "showcase", bind: showcase }],
   customers: [{ list: "customers", bind: customers }],
   feedback: [{ list: "feedback", bind: feedback }],

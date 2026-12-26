@@ -20,11 +20,12 @@ import ShowcaseSection from "./ShowcaseSection";
 import SiteFooter from "./SiteFooter";
 import SiteHeader from "./SiteHeader";
 import TickerSection from "./TickerSection";
+import WallSection from "./WallSection";
 import WhySection from "./WhySection";
 
 // Thứ tự ở đây là thứ tự mặc định trên trang.
 export const SECTIONS: Record<string, () => ReactNode> = {
-  hero: HeroSection, say: SaySection, intro: IntroSection, globe: GlobeSection, showcase: ShowcaseSection, services: ServicesSection,
+  hero: HeroSection, wall: WallSection, say: SaySection, intro: IntroSection, globe: GlobeSection, showcase: ShowcaseSection, services: ServicesSection,
   reel: ReelSection, why: WhySection, projects: ProjectsSection, ticker: TickerSection, customers: CustomersSection, packages: PackagesSection,
   process: ProcessSection, app: AppSection, feedback: FeedbackSection, partners: PartnersSection, news: NewsSection, epic: EpicSection,
   contact: ContactSection, footer: SiteFooter, header: SiteHeader, overlays: Overlays,
